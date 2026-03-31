@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BJJ Game Plan</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@500;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+
+  <!-- =============================== -->
+  <!-- LOGIN VIEW -->
+  <!-- =============================== -->
+  <div id="login-view" class="view-panel active">
+    <div class="auth-box">
+      <h1 class="brand" style="font-size: 36px;">BJJ GAME PLAN</h1>
+      <p class="subtitle" style="text-align: center;">Login to your Dojo</p>
+
+      <div id="auth-error" class="error-msg"></div>
+
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="auth-username" placeholder="Enter username" />
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="auth-password" placeholder="Enter password" />
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; font-size:12px;">
+        <label
+          style="display:flex; align-items:center; gap:6px; cursor:pointer; color:var(--text-muted); text-transform:none; margin-bottom:0;">
+          <input type="checkbox" id="auth-remember" /> Remember me
+        </label>
+        <a href="#" onclick="openForgotPasswordModal()" style="color:var(--accent-red); text-decoration:none;">Forgot
+          Password?</a>
+      </div>
+
+      <div class="form-group form-inline">
+        <label>Role (if registering)</label>
+        <select id="auth-role">
+          <option value="member">BJJ Student / Member</option>
+          <option value="owner">Gym Owner</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary" onclick="handleLogin()">Login</button>
+      <button class="btn btn-secondary" onclick="handleRegister()">Register New Account</button>
+    </div>
+  </div>
+
+  <!-- =============================== -->
+  <!-- GYM OWNER DASHBOARD VIEW -->
+  <!-- =============================== -->
+  <div id="gym-dashboard-view" class="view-panel">
+    <div class="dashboard-header">
+      <h1 class="brand">Gym Dashboard</h1>
+      <button class="btn btn-danger" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="dashboard-content">
+      <div class="card">
+        <h2>Gym Settings</h2>
+        <div class="form-group">
+          <label>Gym Name</label>
+          <div style="display:flex; gap: 10px;">
+            <input type="text" id="gym-name-input" />
+            <button class="btn btn-primary" onclick="updateGymName()">Save</button>
+          </div>
+        </div>
+        <p id="gym-invite-code" style="color:var(--text-muted); font-size:12px; margin-top:10px;"></p>
+      </div>
+
+      <div class="card mt-2">
+        <h2 style="display:flex; justify-content:space-between; align-items:center;">
+          Sub-Coaches
+          <span style="font-size:10px; font-weight:normal; color:var(--text-muted); text-transform:none;">Can save Team
+            Game Plans</span>
+        </h2>
+        <div class="form-group">
+          <label>Create Sub-Coach Account</label>
+          <div style="display:flex; gap: 10px; flex-wrap:wrap;">
+            <input type="text" id="add-subcoach-user" placeholder="New Username" style="flex:1; min-width: 100px;" />
+            <input type="password" id="add-subcoach-pass" placeholder="Password" style="flex:1; min-width: 100px;" />
+            <button class="btn btn-primary" onclick="addSubCoach()">Create</button>
+          </div>
+        </div>
+
+        <ul id="gym-subcoaches-list" class="member-list">
+          <!-- Dynamically filled -->
+        </ul>
+      </div>
+
+      <div class="card mt-2">
+        <h2>Members</h2>
+        <div class="form-group">
+          <label>Add Member by Username</label>
+          <div style="display:flex; gap: 10px;">
+            <input type="text" id="add-member-input" placeholder="Member Username" />
+            <button class="btn btn-secondary" onclick="addMember()">Add</button>
+          </div>
+        </div>
+
+        <ul id="gym-members-list" class="member-list">
+          <!-- Dynamically filled -->
+        </ul>
+      </div>
+
+      <div class="card mt-2">
+        <h2>Saved Gym Plans</h2>
+        <ul id="gym-plans-list" class="member-list">
+          <li style="color:var(--text-muted); font-size:12px;">No plans saved yet.</li>
+        </ul>
+      </div>
+
+      <button class="btn btn-primary mt-2" style="width:100%;" onclick="openGamePlanBoard()">Open Game Plan
+        Builder</button>
+    </div>
+  </div>
+
+  <!-- =============================== -->
+  <!-- MEMBER DASHBOARD VIEW -->
+  <!-- =============================== -->
+  <div id="member-dashboard-view" class="view-panel">
+    <div class="dashboard-header">
+      <h1 class="brand">Student Dashboard</h1>
+      <button class="btn btn-danger" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="dashboard-content">
+      <div class="card">
+        <h2 id="student-welcome">Welcome</h2>
+        <p id="student-gym-banner" style="color:var(--accent-red); font-weight:bold; margin-top: 10px;">Independent
+          Grappler</p>
+
+        <div id="join-gym-form" style="margin-top:20px; padding-top:20px; border-top:1px solid var(--border-color);">
+          <div class="form-group mb-0" style="margin-bottom:0;">
+            <label>Link to Coach / Gym</label>
+            <div style="display:flex; gap: 10px;">
+              <input type="text" id="join-gym-input" placeholder="Enter Coach's Gym ID..." />
+              <button class="btn btn-secondary" style="margin-bottom:0;" onclick="joinGym()">Link</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-2">
+        <h2>My Game Plans</h2>
+        <p style="color:var(--text-muted); font-size: 11px;">Saved game plans will appear here.</p>
+        <ul id="student-plans-list" class="member-list" style="margin-top: 8px;">
+        </ul>
+      </div>
+
+      <button class="btn btn-primary mt-2" style="width:100%;" onclick="openGamePlanBoard()">Open Game Plan
+        Builder</button>
+    </div>
+  </div>
+
+  <!-- =============================== -->
+  <!-- GAME PLAN BUILDER VIEW -->
+  <!-- =============================== -->
+  <div id="app-view" class="view-panel app-container">
+    <aside class="sidebar" id="sidebar">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 8px;">
+        <div>
+          <h1 class="brand" style="font-size:22px;">BJJ Builder</h1>
+          <p class="subtitle" style="margin-bottom:0px;">Drag to board</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-end;">
+          <button class="btn btn-danger" style="padding: 4px 8px; font-size:12px; margin:0;"
+            onclick="closeGamePlanBoard()">Exit</button>
+        </div>
+      </div>
+
+      <div class="form-group"
+        style="background: rgba(0,0,0,0.5); padding: 8px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 20px;">
+        <label id="save-target-label" style="font-size:10px; margin-bottom:4px; display:none;">Save To:</label>
+        <select id="plan-save-target"
+          style="padding: 4px; font-size: 11px; margin-bottom: 8px; display:none; background: var(--surface-light); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 4px;"></select>
+
+        <label style="font-size:10px; margin-bottom:4px;">Game Plan Title</label>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <input type="text" id="plan-save-title" placeholder="e.g. My A-Game" style="padding: 6px; font-size: 13px;" />
+          <button class="btn btn-primary" style="margin:0; padding:6px; font-size: 11px;" onclick="saveGamePlan()">Save
+            Plan</button>
+          <button class="btn btn-secondary" style="margin:0; padding:6px; font-size: 11px; margin-top:4px;"
+            onclick="printGamePlanPDF()">Print to PDF</button>
+        </div>
+      </div>
+
+      <div class="category-section">
+        <div class="category-header">
+          <h2 class="category-title" style="color: #ff3333; border-bottom-color: rgba(255, 51, 51, 0.3);">Takedowns</h2>
+          <button class="btn-add-move" onclick="openCreateMoveModal('takedown')">+</button>
+        </div>
+        <div id="takedown-container"></div>
+      </div>
+
+      <div class="category-section">
+        <div class="category-header">
+          <h2 class="category-title" style="color: #ffff33; border-bottom-color: rgba(255, 255, 51, 0.3);">Defense</h2>
+          <button class="btn-add-move" onclick="openCreateMoveModal('defense')">+</button>
+        </div>
+        <div id="defense-container"></div>
+      </div>
+
+      <div class="category-section">
+        <div class="category-header">
+          <h2 class="category-title" style="color: #33ff33; border-bottom-color: rgba(51, 255, 51, 0.3);">Offense</h2>
+          <button class="btn-add-move" onclick="openCreateMoveModal('offense')">+</button>
+        </div>
+        <div id="offense-container"></div>
+      </div>
+
+      <div class="category-section">
+        <div class="category-header">
+          <h2 class="category-title" style="color: #ffaa33; border-bottom-color: rgba(255, 170, 51, 0.3);">Chokes</h2>
+          <button class="btn-add-move" onclick="openCreateMoveModal('choke')">+</button>
+        </div>
+        <div id="choke-container"></div>
+      </div>
+    </aside>
+
+    <main class="board-container" id="board" ondragover="allowDrop(event)" ondrop="handleBoardDrop(event)">
+      <!-- SVG layer for drawing connections -->
+      <svg id="connection-layer"></svg>
+      <!-- Dropped nodes live here -->
+    </main>
+  </div>
+
+  <!-- =============================== -->
+  <!-- MODALS -->
+  <!-- =============================== -->
+
+  <!-- Video Player Modal -->
+  <div id="video-modal" class="modal-overlay">
+    <div class="modal-content video-content">
+      <div class="modal-header">
+        <h2 id="video-modal-title" class="brand" style="font-size:20px; text-shadow:none;">Move Name</h2>
+        <button class="btn-close" onclick="closeVideoModal()">✕</button>
+      </div>
+      <div class="video-container" id="video-container">
+        <!-- Iframe or Video Tag goes here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Custom Move Modal -->
+  <div id="create-move-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="brand" style="font-size:20px; text-shadow:none;">Create Custom Move</h2>
+        <button class="btn-close" onclick="closeCreateMoveModal()">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>Move Name (e.g. Kimura)</label>
+        <input type="text" id="custom-move-name" />
+      </div>
+
+      <div class="form-group">
+        <label>Nickname / Variation</label>
+        <input type="text" id="custom-move-nick" placeholder="Optional" />
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select id="custom-move-cat">
+          <option value="takedown">Takedown (Red)</option>
+          <option value="defense">Defense (Yellow)</option>
+          <option value="offense">Offense (Green)</option>
+          <option value="choke">Choke/Submission (Orange)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Move Image</label>
+        <input type="file" id="custom-move-img" accept="image/*" />
+        <p style="font-size:11px; color:var(--text-muted); margin-top:4px;">Select an image from your computer to use as
+          the icon.</p>
+      </div>
+
+      <div class="form-group">
+        <label>Video Player Link (.mp4, Youtube, etc)</label>
+        <input type="text" id="custom-move-vid" placeholder="https://..." />
+        <p style="font-size:11px; color:var(--text-muted); margin-top:4px;">Paste a video or embed link to play when the
+          move is clicked.</p>
+      </div>
+
+      <button class="btn btn-primary mt-2" onclick="saveCustomMove()">Save Move to Library</button>
+    </div>
+  </div>
+
+  <!-- Edit Board Move Modal -->
+  <div id="edit-move-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="brand" style="font-size:20px; text-shadow:none;">Edit Move / Add Media</h2>
+        <button class="btn-close" onclick="closeEditMoveModal()">✕</button>
+      </div>
+
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">
+        Update the media for this specific move currently on your board.
+      </p>
+
+      <input type="hidden" id="edit-move-id" />
+
+      <div class="form-group">
+        <label>Update Image</label>
+        <input type="file" id="edit-move-img" accept="image/*" />
+      </div>
+
+      <div class="form-group">
+        <label>Update Video Link (.mp4, Youtube, Instagram, Facebook)</label>
+        <input type="text" id="edit-move-vid" placeholder="https://..." />
+      </div>
+
+      <div class="form-group">
+        <label>OR Upload Video File</label>
+        <input type="file" id="edit-move-video-file" accept="video/*" />
+        <p style="font-size:11px; color:var(--text-muted); margin-top:4px;">Upload a video from your device (Max 20MB recommended for LocalStorage).</p>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top: 10px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="saveEditedMove()">Save Changes</button>
+        <button class="btn btn-secondary" style="flex:1;" onclick="playMoveVideoFromEdit()">Watch Current Video</button>
+      </div>
+
+      <button class="btn btn-danger mt-2" style="width:100%;" onclick="deleteEditedMove()">Remove from Board</button>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgot-password-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width:350px;">
+      <div class="modal-header">
+        <h2 class="brand" style="font-size:20px; text-shadow:none;">Reset Password</h2>
+        <button class="btn-close" onclick="closeForgotPasswordModal()">✕</button>
+      </div>
+
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">
+        Enter your Username to override your local password record.
+      </p>
+
+      <div class="form-group">
+        <label>Account Username</label>
+        <input type="text" id="reset-username" placeholder="Your Username" />
+      </div>
+
+      <div class="form-group">
+        <label>New Password</label>
+        <input type="password" id="reset-password" placeholder="New Password" />
+      </div>
+
+      <button class="btn btn-primary mt-2" style="width:100%;" onclick="submitPasswordReset()">Reset Password</button>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>:\Users\akcsf\.gemini\antigravity\scratch\bjj-gameplan-app\bjjgameplan.txt'.
